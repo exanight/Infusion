@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - Infusion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header><div class="header-container"><div class="logo"><span>&#9752;</span> INFUSION</div><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button><nav><ul id="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="catalogue.html" class="active">Catalogue</a></li><li><a href="panier.html">Panier <span class="panier-count" id="cart-count">0</span></a></li><li><a href="compte.html">Mon compte</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li></ul></nav></div></header>
+
+    <section class="section">
+        <h2 class="section-title">Notre catalogue</h2>
+        <p class="section-subtitle">Explorez notre sélection de thés du monde entier</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('tous')">Tous</button>
+            <button class="filter-btn" onclick="filterProducts('vert')">Thé vert</button>
+            <button class="filter-btn" onclick="filterProducts('noir')">Thé noir</button>
+            <button class="filter-btn" onclick="filterProducts('blanc')">Thé blanc</button>
+            <button class="filter-btn" onclick="filterProducts('infusion')">Infusions</button>
+        </div>
+        <div class="products-grid" id="products-list"></div>
+    </section>
+
+    <footer><div class="footer-container"><div class="footer-col"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div><div class="footer-col"><h4>Navigation</h4><a href="index.html">Accueil</a><br><a href="catalogue.html">Catalogue</a><br><a href="contact.html">Contact</a></div><div class="footer-col"><h4>Contact</h4><p>contact@infusion.fr</p><p>01 23 45 67 89</p></div></div><div class="footer-bottom">&copy; 2026 Infusion - Tous droits réservés</div></footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    // Génère le catalogue dynamiquement depuis PRODUCTS
+    var html = '';
+    var catLabels = {vert:'Thé vert',noir:'Thé noir',blanc:'Thé blanc',infusion:'Infusion'};
+    PRODUCTS.forEach(function(p){
+        html += '<div class="product-card" data-category="'+p.cat+'">' +
+            '<div class="product-image">&#127861;</div><div class="product-info">' +
+            '<div class="product-name">'+p.name+'</div>' +
+            '<div class="product-category">'+catLabels[p.cat]+' - '+p.origin+'</div>' +
+            '<div class="product-price">'+p.price.toFixed(2).replace('.',',')+' &euro;</div>' +
+            '<a href="produit.html?id='+p.id+'" class="btn btn-achat">Voir le produit</a></div></div>';
+    });
+    document.getElementById('products-list').innerHTML = html;
+    </script>
+</body>
+</html>

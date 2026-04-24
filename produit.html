@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produit - Infusion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header><div class="header-container"><div class="logo"><span>&#9752;</span> INFUSION</div><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button><nav><ul id="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="panier.html">Panier <span class="panier-count" id="cart-count">0</span></a></li><li><a href="compte.html">Mon compte</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li></ul></nav></div></header>
+
+    <section class="section">
+        <div class="product-detail" id="product-detail"></div>
+    </section>
+
+    <footer><div class="footer-container"><div class="footer-col"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div><div class="footer-col"><h4>Contact</h4><p>contact@infusion.fr</p></div></div><div class="footer-bottom">&copy; 2026 Infusion</div></footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    var id = parseInt(new URLSearchParams(location.search).get('id'));
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+    var el = document.getElementById('product-detail');
+    if (!p) {
+        el.innerHTML = '<div class="message-box error"><h2>Produit introuvable</h2><a href="catalogue.html" class="btn btn-achat">Retour au catalogue</a></div>';
+        el.style.display = 'block';
+    } else {
+        document.title = p.name + ' - Infusion';
+        el.innerHTML = '<div class="product-detail-image">&#127861;</div><div class="product-detail-info">' +
+            '<h1>'+p.name+'</h1><p style="color:var(--gris)">'+p.cat+' - '+p.origin+'</p>' +
+            '<div class="price">'+p.price.toFixed(2).replace('.',',')+' &euro;</div>' +
+            '<p class="description">'+p.desc+'</p>' +
+            '<div class="quantity-selector"><label>Quantité :</label><input type="number" id="qty" value="1" min="1" max="10"></div>' +
+            '<button class="btn btn-achat" onclick="doAdd('+p.id+')">Ajouter au panier</button>' +
+            '<p id="confirm-msg" style="color:var(--vert-moyen);margin-top:10px;display:none;font-weight:bold">&#10004; Ajouté !</p>' +
+            '<a href="catalogue.html" style="display:inline-block;margin-top:15px;color:var(--vert-moyen)">&larr; Catalogue</a></div>';
+    }
+    function doAdd(id) {
+        addToCart(id, parseInt(document.getElementById('qty').value) || 1);
+        var msg = document.getElementById('confirm-msg');
+        msg.style.display = 'block';
+        setTimeout(function(){ msg.style.display = 'none'; }, 2000);
+    }
+    </script>
+</body>
+</html>
