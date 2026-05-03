@@ -1,51 +1,26 @@
 <?php
+// Traitement du formulaire de contact : enregistre un message en base
+
+// Si la requête n'est pas en POST, rediriger vers la page contact
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../contact.html');
     exit;
 }
-$nom = htmlspecialchars($_POST['nom']);
-$prenom = htmlspecialchars($_POST['prenom']);
-$email = htmlspecialchars($_POST['email']);
-$sujet = htmlspecialchars($_POST['sujet']);
-$message = htmlspecialchars($_POST['message']);
-?>
-<!DOCTYPE html>
-<html lang="fr">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Message envoyé</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
+// Inclut le fichier de connexion à la base de données (fournit $pdo)
+require_once '../db.php';
 
-<body>
-    <header>
-        <div class="header-container">
-            <div class="logo"><span>&#9752;</span> INFUSION</div>
-            <nav>
-                <ul>
-                    <li><a href="../index.html">Accueil</a></li>
-                    <li><a href="../contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <section class="section">
-        <div class="message-box success">
-            <div class="icon">&#10004;</div>
-            <h2>Message envoyé !</h2>
-            <p>Merci <strong><?php echo $prenom; ?></strong>, nous répondrons vite.</p>
-        </div>
-        <div class="form-container" style="margin-top:30px">
-            <p><strong>De :</strong> <?php echo $prenom . ' ' . $nom; ?> | <strong>Sujet :</strong> <?php echo $sujet; ?></p>
-            <p style="color:var(--gr);margin-top:10px"><?php echo nl2br($message); ?></p>
-        </div>
-        <div style="text-align:center;margin-top:30px"><a href="../index.html" class="btn btn-achat">Retour</a></div>
-    </section>
-    <footer>
-        <div class="footer-bottom">&copy; 2026 Infusion</div>
-    </footer>
-</body>
+// Prépare la requête d'insertion sécurisée dans la table messages_contact
+$stmt = $pdo->prepare("INSERT INTO messages_contact (nom, prenom, email, sujet, message) VALUES (?, ?, ?, ?, ?)");
+// Exécute la requête en nettoyant chaque champ (trim) et en échappant les caractères HTML (htmlspecialchars) pour éviter les attaques XSS
+$stmt->execute([
+    htmlspecialchars(trim($_POST['nom'])),
+    htmlspecialchars(trim($_POST['prenom'])),
+    htmlspecialchars(trim($_POST['email'])),
+    htmlspecialchars(trim($_POST['sujet'])),
+    htmlspecialchars(trim($_POST['message']))
+]);
 
-</html>
+// Redirige vers la page de contact avec un paramètre de succès
+header('Location: ../contact.html?success=1');
+exit;

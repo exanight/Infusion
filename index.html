@@ -8,11 +8,11 @@
 </head>
 <body>
     <header>
-        <div class="header-container">
+        <div class="conteneur-entete">
             <div class="logo"><span>&#9752;</span> INFUSION</div>
-            <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            <button class="bouton-menu" onclick="toggleMenu()">&#9776;</button>
             <nav><ul id="nav-menu">
-                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="index.html" class="actif">Accueil</a></li>
                 <li><a href="catalogue.html">Catalogue</a></li>
                 <li><a href="panier.html">Panier <span class="panier-count" id="cart-count">0</span></a></li>
                 <li><a href="compte.html">Mon compte</a></li>
@@ -22,50 +22,50 @@
         </div>
     </header>
 
-    <section class="hero">
+    <section class="banniere">
         <h1>Découvrez l'art du thé</h1>
         <p>Des thés d'exception sélectionnés avec soin, directement des meilleurs jardins du monde.</p>
-        <a href="catalogue.html" class="btn btn-primary">Voir nos thés</a>
+        <a href="catalogue.html" class="bouton bouton-principal">Voir nos thés</a>
     </section>
 
     <section class="section">
-        <h2 class="section-title">Nos thés populaires</h2>
-        <p class="section-subtitle">Les favoris de nos clients</p>
-        <div class="products-grid">
-            <div class="product-card">
-                <div class="product-image">&#127861;</div>
-                <div class="product-info">
-                    <div class="product-name">Thé Vert Sencha</div>
-                    <div class="product-category">Thé vert - Japon</div>
-                    <div class="product-price">8,90 &euro;</div>
-                    <a href="produit.html?id=1" class="btn btn-achat">Voir le produit</a>
+        <h2 class="titre-section">Nos thés populaires</h2>
+        <p class="sous-titre-section">Les favoris de nos clients</p>
+        <div class="grille-produits">
+            <div class="carte-produit">
+                <div class="image-produit">&#127861;</div>
+                <div class="info-produit">
+                    <div class="nom-produit">Thé Vert Sencha</div>
+                    <div class="categorie-produit">Thé vert - Japon</div>
+                    <div class="prix-produit">8,90 &euro;</div>
+                    <a href="produit.html?id=1" class="bouton bouton-achat">Voir le produit</a>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">&#127861;</div>
-                <div class="product-info">
-                    <div class="product-name">Earl Grey Classique</div>
-                    <div class="product-category">Thé noir - Inde</div>
-                    <div class="product-price">7,50 &euro;</div>
-                    <a href="produit.html?id=2" class="btn btn-achat">Voir le produit</a>
+            <div class="carte-produit">
+                <div class="image-produit">&#127861;</div>
+                <div class="info-produit">
+                    <div class="nom-produit">Earl Grey Classique</div>
+                    <div class="categorie-produit">Thé noir - Inde</div>
+                    <div class="prix-produit">7,50 &euro;</div>
+                    <a href="produit.html?id=2" class="bouton bouton-achat">Voir le produit</a>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">&#127861;</div>
-                <div class="product-info">
-                    <div class="product-name">Rooibos Vanille</div>
-                    <div class="product-category">Infusion - Afrique du Sud</div>
-                    <div class="product-price">6,90 &euro;</div>
-                    <a href="produit.html?id=3" class="btn btn-achat">Voir le produit</a>
+            <div class="carte-produit">
+                <div class="image-produit">&#127861;</div>
+                <div class="info-produit">
+                    <div class="nom-produit">Rooibos Vanille</div>
+                    <div class="categorie-produit">Infusion - Afrique du Sud</div>
+                    <div class="prix-produit">6,90 &euro;</div>
+                    <a href="produit.html?id=3" class="bouton bouton-achat">Voir le produit</a>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">&#127861;</div>
-                <div class="product-info">
-                    <div class="product-name">Matcha Premium</div>
-                    <div class="product-category">Thé vert - Japon</div>
-                    <div class="product-price">15,90 &euro;</div>
-                    <a href="produit.html?id=5" class="btn btn-achat">Voir le produit</a>
+            <div class="carte-produit">
+                <div class="image-produit">&#127861;</div>
+                <div class="info-produit">
+                    <div class="nom-produit">Matcha Premium</div>
+                    <div class="categorie-produit">Thé vert - Japon</div>
+                    <div class="prix-produit">15,90 &euro;</div>
+                    <a href="produit.html?id=5" class="bouton bouton-achat">Voir le produit</a>
                 </div>
             </div>
         </div>
@@ -73,24 +73,24 @@
 
     <section style="background:var(--vert-clair);padding:60px 20px;">
         <div style="max-width:1200px;margin:0 auto;">
-            <h2 class="section-title">Pourquoi choisir Infusion ?</h2>
-            <p class="section-subtitle">Notre engagement qualité</p>
-            <div class="features">
-                <div class="feature-card"><div class="icon">&#127807;</div><h3>100% Naturel</h3><p>Thés bio, sans pesticides ni additifs.</p></div>
-                <div class="feature-card"><div class="icon">&#127758;</div><h3>Circuit court</h3><p>Direct producteurs, fraîcheur garantie.</p></div>
-                <div class="feature-card"><div class="icon">&#128230;</div><h3>Livraison rapide</h3><p>Expédition sous 24h, livré en 2-4 jours.</p></div>
+            <h2 class="titre-section">Pourquoi choisir Infusion ?</h2>
+            <p class="sous-titre-section">Notre engagement qualité</p>
+            <div class="avantages">
+                <div class="carte-avantage"><div class="icone">&#127807;</div><h3>100% Naturel</h3><p>Thés bio, sans pesticides ni additifs.</p></div>
+                <div class="carte-avantage"><div class="icone">&#127758;</div><h3>Circuit court</h3><p>Direct producteurs, fraîcheur garantie.</p></div>
+                <div class="carte-avantage"><div class="icone">&#128230;</div><h3>Livraison rapide</h3><p>Expédition sous 24h, livré en 2-4 jours.</p></div>
             </div>
         </div>
     </section>
 
     <footer>
-        <div class="footer-container">
-            <div class="footer-col"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div>
-            <div class="footer-col"><h4>Navigation</h4><a href="index.html">Accueil</a><br><a href="catalogue.html">Catalogue</a><br><a href="a-propos.html">À propos</a><br><a href="contact.html">Contact</a></div>
-            <div class="footer-col"><h4>Infos</h4><a href="faq.html">FAQ</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="admin.html">Administration</a></div>
-            <div class="footer-col"><h4>Contact</h4><p>contact@infusion.fr</p><p>01 23 45 67 89</p><p>12 Rue du Thé, 75001 Paris</p></div>
+        <div class="conteneur-pied">
+            <div class="colonne-pied"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div>
+            <div class="colonne-pied"><h4>Navigation</h4><a href="index.html">Accueil</a><br><a href="catalogue.html">Catalogue</a><br><a href="a-propos.html">À propos</a><br><a href="contact.html">Contact</a></div>
+            <div class="colonne-pied"><h4>Infos</h4><a href="faq.html">FAQ</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="admin.html">Administration</a></div>
+            <div class="colonne-pied"><h4>Contact</h4><p>contact@infusion.fr</p><p>01 23 45 67 89</p><p>12 Rue du Thé, 75001 Paris</p></div>
         </div>
-        <div class="footer-bottom">&copy; 2026 Infusion - Tous droits réservés</div>
+        <div class="bas-pied">&copy; 2026 Infusion - Tous droits réservés</div>
     </footer>
     <script src="js/main.js"></script>
 </body>

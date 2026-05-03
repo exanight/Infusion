@@ -7,35 +7,35 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header><div class="header-container"><div class="logo"><span>&#9752;</span> INFUSION</div><button class="menu-toggle" onclick="toggleMenu()">&#9776;</button><nav><ul id="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="admin.html" class="active">Admin</a></li><li><a href="compte.html">Mon compte</a></li></ul></nav></div></header>
+    <header><div class="conteneur-entete"><div class="logo"><span>&#9752;</span> INFUSION</div><button class="bouton-menu" onclick="toggleMenu()">&#9776;</button><nav><ul id="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="admin.html" class="actif">Admin</a></li><li><a href="compte.html">Mon compte</a></li></ul></nav></div></header>
 
     <section class="section">
-        <h2 class="section-title">Tableau de bord administrateur</h2>
-        <p class="section-subtitle">Vue d'ensemble de l'activité du site</p>
+        <h2 class="titre-section">Tableau de bord administrateur</h2>
+        <p class="sous-titre-section">Vue d'ensemble de l'activité du site</p>
 
         <!-- STATISTIQUES -->
-        <div class="admin-grid">
-            <div class="stat-card">
-                <div class="stat-number">156</div>
-                <div class="stat-label">Commandes totales</div>
+        <div class="grille-admin">
+            <div class="carte-stat">
+                <div class="nombre-stat">156</div>
+                <div class="label-stat">Commandes totales</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">4 280 &euro;</div>
-                <div class="stat-label">Chiffre d'affaires</div>
+            <div class="carte-stat">
+                <div class="nombre-stat">4 280 &euro;</div>
+                <div class="label-stat">Chiffre d'affaires</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">89</div>
-                <div class="stat-label">Clients inscrits</div>
+            <div class="carte-stat">
+                <div class="nombre-stat">89</div>
+                <div class="label-stat">Clients inscrits</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number">10</div>
-                <div class="stat-label">Produits en catalogue</div>
+            <div class="carte-stat">
+                <div class="nombre-stat">10</div>
+                <div class="label-stat">Produits en catalogue</div>
             </div>
         </div>
 
         <!-- DERNIÈRES COMMANDES -->
         <h3 style="color:var(--vert-fonce);margin-bottom:15px;">Dernières commandes</h3>
-        <table class="admin-table">
+        <table class="table-admin">
             <thead>
                 <tr>
                     <th>N° commande</th>
@@ -58,7 +58,7 @@
                     <td>Lucas Martin</td>
                     <td>13/04/2026</td>
                     <td>18,40 &euro;</td>
-                    <td><span class="badge badge-wait">En attente</span></td>
+                    <td><span class="badge badge-attente">En attente</span></td>
                 </tr>
                 <tr>
                     <td>INF-2026-4819</td>
@@ -79,26 +79,26 @@
                     <td>Emma Leroy</td>
                     <td>12/04/2026</td>
                     <td>15,80 &euro;</td>
-                    <td><span class="badge badge-wait">En attente</span></td>
+                    <td><span class="badge badge-attente">En attente</span></td>
                 </tr>
             </tbody>
         </table>
 
         <!-- DERNIERS MESSAGES -->
         <h3 style="color:var(--vert-fonce);margin:40px 0 15px;">Messages reçus</h3>
-        <table class="admin-table">
+        <table class="table-admin">
             <thead>
                 <tr><th>De</th><th>Sujet</th><th>Date</th><th>Statut</th></tr>
             </thead>
             <tbody>
-                <tr><td>Jean Petit</td><td>Question livraison</td><td>14/04/2026</td><td><span class="badge badge-wait">Non lu</span></td></tr>
+                <tr><td>Jean Petit</td><td>Question livraison</td><td>14/04/2026</td><td><span class="badge badge-attente">Non lu</span></td></tr>
                 <tr><td>Claire Moreau</td><td>Retour produit</td><td>13/04/2026</td><td><span class="badge badge-ok">Lu</span></td></tr>
                 <tr><td>Paul Dubois</td><td>Partenariat</td><td>11/04/2026</td><td><span class="badge badge-ok">Lu</span></td></tr>
             </tbody>
         </table>
     </section>
 
-    <footer><div class="footer-container"><div class="footer-col"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div><div class="footer-col"><h4>Contact</h4><p>contact@infusion.fr</p></div></div><div class="footer-bottom">&copy; 2026 Infusion</div></footer>
+    <footer><div class="conteneur-pied"><div class="colonne-pied"><h4>&#9752; Infusion</h4><p>Boutique de thé en ligne depuis 2026.</p></div><div class="colonne-pied"><h4>Contact</h4><p>contact@infusion.fr</p></div></div><div class="bas-pied">&copy; 2026 Infusion</div></footer>
     <script src="js/main.js"></script>
 </body>
 </html>
